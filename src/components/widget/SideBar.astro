@@ -18,8 +18,12 @@ const className = Astro.props.class;
     <div id="sidebar-sticky" class="transition-all duration-700 flex flex-col w-full gap-4 top-4 sticky top-4">
         <Categories class="onload-animation" style="animation-delay: 150ms"></Categories>
         <Tag class="onload-animation" style="animation-delay: 200ms"></Tag>
-
-
+        <div class="mh-card card-base p-3 onload-animation" style="animation-delay: 250ms">
+            <a class="mh-sweep" href="https://magichosting.de/" target="_blank" rel="sponsored noopener" data-mh-partner="mhp-7mb5zjzxa5qe">
+                <img src="https://magichosting.de/images/design-mode/logo.png" alt="" width="40" height="40" loading="lazy" decoding="async" />
+                <span>Powered by <strong>MagicHosting</strong></span>
+            </a>
+        </div>
 <div class="container">
   <!-- ✅ logo 区块 -->
   <div class="logo-container">
@@ -43,6 +47,29 @@ const className = Astro.props.class;
     ></iframe>
   </div>
 </div>
+
+
+<style>
+    .mh-card { background: #0a0a0a; border: 1px solid #5c1466; }
+    .mh-sweep {
+        position: relative; display: inline-flex; align-items: center; gap: 10px;
+        padding: 10px 18px 10px 13px; overflow: hidden; background: #0a0a0a;
+        border: 1px solid #5c1466; border-radius: 12px;
+        font: 500 13px/1 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        color: #c9c9c9; text-decoration: none; white-space: nowrap;
+        transition: box-shadow .25s, border-color .25s;
+    }
+    .mh-sweep:hover { border-color: #e009e9; box-shadow: 0 0 26px rgba(224, 9, 233, .4); }
+    .mh-sweep::after {
+        content: ""; position: absolute; inset: 0;
+        background: linear-gradient(105deg, transparent 35%, rgba(224, 9, 233, .3) 50%, transparent 65%);
+        transform: translateX(-100%); animation: mh-sweep 4s ease-in-out infinite; pointer-events: none;
+    }
+    .mh-sweep strong { color: #fff; font-weight: 600; }
+    .mh-sweep img { display: block; flex: none; width: 40px; height: 40px; max-width: none; margin: -9px; }
+    @keyframes mh-sweep { 0%, 55% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    @media (prefers-reduced-motion: reduce) { .mh-sweep::after { animation: none; } }
+</style>
 
 <style>
   .container {
